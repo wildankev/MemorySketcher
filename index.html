@@ -453,10 +453,10 @@
     }
 
     @keyframes pencilWiggle {
-      0%, 100% { transform: translate(0, 0) rotate(-32deg); }
-      25% { transform: translate(4px, -3px) rotate(-25deg); }
-      50% { transform: translate(-3px, 2px) rotate(-37deg); }
-      75% { transform: translate(3px, 3px) rotate(-28deg); }
+      0%, 100% { transform: translate(0, 0) rotate(8deg); }
+      25% { transform: translate(5px, -4px) rotate(15deg); }
+      50% { transform: translate(-4px, 3px) rotate(2deg); }
+      75% { transform: translate(4px, 4px) rotate(12deg); }
     }
 
     @keyframes activeQueuePulse {
@@ -978,10 +978,10 @@
     .hero {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 2.5rem;
+      gap: 2.25rem;
       align-items: center;
-      padding-top: clamp(2rem, 5.5vw, 4rem);
-      padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+      padding-top: clamp(1.25rem, 3.2vw, 2.4rem);
+      padding-bottom: clamp(2rem, 4.5vw, 3.25rem);
     }
 
     @media (min-width: 880px) {
@@ -1177,10 +1177,10 @@
     }
 
     .hand-note {
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       color: var(--muted);
       transform: rotate(-3.5deg);
-      margin-bottom: 1.65rem;
+      margin-bottom: 1.15rem;
       text-align: center;
     }
 
@@ -1252,11 +1252,11 @@
       z-index: 3;
       margin: 0;
       background: var(--surface);
-      padding: 0.9rem 0.9rem 1rem;
-      border-radius: 1.35rem;
+      padding: 0.78rem 0.78rem 0.85rem;
+      border-radius: 1.3rem;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-lift);
-      max-width: 278px;
+      max-width: 248px;
       width: 100%;
       transform-style: preserve-3d;
       animation: floatStrip 5.6s ease-in-out infinite;
@@ -1349,7 +1349,7 @@
 
     .hero-pencil .pencil-body {
       transform-origin: 6px 52px;
-      transform: rotate(-32deg);
+      transform: rotate(8deg);
     }
 
     .hero-pencil.is-drawing .pencil-body {
@@ -1382,6 +1382,12 @@
       stroke-width: 1.5;
       stroke-dasharray: 3 3;
       stroke-linecap: round;
+      transition: opacity 0.3s ease;
+    }
+
+    .hero-sketch-slot.is-drawn .sketch-guide {
+      opacity: 0;
+      transition: opacity 0.45s ease 0.55s;
     }
 
     .sketch-path {
@@ -1395,7 +1401,7 @@
       transform-box: fill-box;
       transform-origin: center;
       transform: scale(0.6);
-      transition: opacity 0.45s ease, transform 0.45s var(--ease-spring);
+      transition: opacity 0.14s ease 0s, transform 0.14s ease 0s;
     }
 
     .hero-sketch-slot.is-drawn .sketch-path {
@@ -1405,6 +1411,7 @@
     .hero-sketch-slot.is-drawn .sketch-fill {
       opacity: 1;
       transform: scale(1);
+      transition: opacity 0.42s ease 0.62s, transform 0.42s var(--ease-spring) 0.62s;
     }
 
     .hero-sketch-slot.is-resetting .sketch-path {
@@ -1416,6 +1423,7 @@
     .hero-sketch-slot.is-resetting .sketch-fill {
       opacity: 0;
       transform: scale(0.6);
+      transition: opacity 0.12s ease 0s, transform 0.12s ease 0s;
     }
 
     .product-photo figcaption {
@@ -1467,7 +1475,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      margin-top: 1.45rem;
+      margin-top: 1rem;
       padding: 0.35rem 0.5rem;
       border-radius: 999px;
       background: var(--surface);
@@ -3025,8 +3033,8 @@
                   <path class="sketch-path" pathLength="100" style="--sd:0.05s" d="M74 63 C74 44, 126 44, 126 63 C126 84, 114 92, 100 92 C86 92, 74 84, 74 63 Z" fill="none" stroke="#1C1917" stroke-width="2.4" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.25s" d="M72 62 C68 38, 86 24, 102 26 C118 27, 132 41, 129 63 C124 48, 114 42, 100 42 C87 42, 78 49, 72 62 Z" fill="none" stroke="#1C1917" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.46s" d="M88 62 c1.5 -3 5 -3 6.5 0 M106 62 c1.5 -3 5 -3 6.5 0" fill="none" stroke="#1C1917" stroke-width="2.3" stroke-linecap="round"/>
-                  <ellipse class="sketch-fill" style="transition-delay:0.65s" cx="84" cy="70" rx="6" ry="3.5" fill="#FF89B0" fill-opacity="0.5"/>
-                  <ellipse class="sketch-fill" style="transition-delay:0.68s" cx="116" cy="70" rx="6" ry="3.5" fill="#FF89B0" fill-opacity="0.5"/>
+                  <ellipse class="sketch-fill" cx="84" cy="70" rx="6" ry="3.5" fill="#FF89B0" fill-opacity="0.5"/>
+                  <ellipse class="sketch-fill" cx="116" cy="70" rx="6" ry="3.5" fill="#FF89B0" fill-opacity="0.5"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.6s" d="M91 74 c4 6 14 6 18 0" fill="none" stroke="#C90049" stroke-width="2.4" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.76s" d="M62 132 C68 110, 82 100, 100 100 C118 100, 132 110, 138 132" fill="none" stroke="#1C1917" stroke-width="2.4" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.92s" d="M144 36 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z" fill="none" stroke="#FF8C49" stroke-width="1.8" stroke-linejoin="round"/>
@@ -3041,8 +3049,8 @@
                   <path class="sketch-path" pathLength="100" style="--sd:0.05s" d="M74 65 C74 46, 126 46, 126 65 C126 84, 114 93, 100 93 C86 93, 74 84, 74 65 Z" fill="none" stroke="#1C1917" stroke-width="2.4" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.25s" d="M71 63 C69 38, 86 24, 101 26 C118 27, 133 42, 128 64" fill="none" stroke="#1C1917" stroke-width="2.3" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.46s" d="M85 61 l8 2.5 -8 2.5 M115 61 l-8 2.5 8 2.5" fill="none" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <ellipse class="sketch-fill" style="transition-delay:0.65s" cx="83" cy="71" rx="6.5" ry="3.5" fill="#FF89B0" fill-opacity="0.55"/>
-                  <ellipse class="sketch-fill" style="transition-delay:0.68s" cx="117" cy="71" rx="6.5" ry="3.5" fill="#FF89B0" fill-opacity="0.55"/>
+                  <ellipse class="sketch-fill" cx="83" cy="71" rx="6.5" ry="3.5" fill="#FF89B0" fill-opacity="0.55"/>
+                  <ellipse class="sketch-fill" cx="117" cy="71" rx="6.5" ry="3.5" fill="#FF89B0" fill-opacity="0.55"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.6s" d="M93 74 C93 83, 107 83, 107 74 Z" fill="none" stroke="#C90049" stroke-width="2.3" stroke-linejoin="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.76s" d="M62 132 C68 111, 82 101, 100 101 C118 101, 132 111, 138 132" fill="none" stroke="#1C1917" stroke-width="2.4" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.92s" d="M150 42 c-2-5-8-5-9 0 c-1 5 9 11 9 11 s10-6 9-11 c-1-5-7-5-9 0z" fill="none" stroke="#C90049" stroke-width="1.9" stroke-linejoin="round"/>
@@ -3058,8 +3066,8 @@
                   <path class="sketch-path" pathLength="100" style="--sd:0.05s" d="M58 68 C58 51, 96 51, 96 68 C96 84, 86 91, 77 91 C68 91, 58 84, 58 68 Z" fill="none" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.22s" d="M104 66 C104 49, 142 49, 142 66 C142 82, 132 90, 123 90 C114 90, 104 82, 104 66 Z" fill="none" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.42s" d="M68 67 c2-3 5-3 7 0 M81 67 c2-3 5-3 7 0 M114 65 c2-3 5-3 7 0 M127 65 c2-3 5-3 7 0" fill="none" stroke="#1C1917" stroke-width="2" stroke-linecap="round"/>
-                  <ellipse class="sketch-fill" style="transition-delay:0.6s" cx="66" cy="74" rx="4.5" ry="2.6" fill="#FF89B0" fill-opacity="0.5"/>
-                  <ellipse class="sketch-fill" style="transition-delay:0.62s" cx="134" cy="72" rx="4.5" ry="2.6" fill="#FF89B0" fill-opacity="0.5"/>
+                  <ellipse class="sketch-fill" cx="66" cy="74" rx="4.5" ry="2.6" fill="#FF89B0" fill-opacity="0.5"/>
+                  <ellipse class="sketch-fill" cx="134" cy="72" rx="4.5" ry="2.6" fill="#FF89B0" fill-opacity="0.5"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.58s" d="M71 76 c3 4 9 4 12 0 M117 74 c3 4 9 4 12 0" fill="none" stroke="#C90049" stroke-width="2.1" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.74s" d="M46 132 C51 112, 63 102, 77 102 C88 102, 96 108, 100 116 C104 108, 112 102, 123 102 C137 102, 149 112, 154 132" fill="none" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.92s" d="M100 32 c-2-5-8-5-9 0 c-1 5 9 11 9 11 s10-6 9-11 c-1-5-7-5-9 0z" fill="none" stroke="#C90049" stroke-width="2" stroke-linejoin="round"/>
@@ -4280,7 +4288,8 @@
       if (restMode) {
         heroPencil.classList.remove('is-drawing');
         heroPencil.style.opacity = '0.92';
-        heroPencil.style.transform = 'translate(216px, 24px)';
+        const rx = Math.max(160, heroCardEl.offsetWidth - 46);
+        heroPencil.style.transform = `translate(${rx}px, -4px)`;
         return;
       }
       const slot = heroSlots[slotIndex];
@@ -4293,8 +4302,9 @@
         oy += node.offsetTop || 0;
         node = node.offsetParent;
       }
-      const x = ox + slot.offsetWidth * 0.56;
-      const y = oy + slot.offsetHeight * 0.32;
+      // Align the pencil graphite tip (6, 52 in the 64x64 SVG) onto the portrait center
+      const x = ox + slot.offsetWidth * 0.55 - 6;
+      const y = oy + slot.offsetHeight * 0.56 - 50;
       heroPencil.style.opacity = '1';
       heroPencil.style.transform = `translate(${x.toFixed(0)}px, ${y.toFixed(0)}px)`;
       heroPencil.classList.add('is-drawing');
@@ -4374,10 +4384,40 @@
 
     // Interactive Hero Strip Design Switcher (Misty / Sky / Cream)
     const heroThemeBtns = document.querySelectorAll('[data-hero-pick]');
+    const HERO_STRIP_ORDER = ['misty', 'sky', 'cream'];
+    const HERO_STRIP_TITLES = {
+      misty: 'Misty Star',
+      sky: 'Sky Pinstripe',
+      cream: 'Cream Star'
+    };
+
     function setHeroStripDesign(design) {
       if (!heroStripEl) return;
       heroStripEl.classList.remove('misty', 'sky', 'cream');
       heroStripEl.classList.add(design);
+
+      // Update the two peeking strips so they always show the other two designs
+      const others = HERO_STRIP_ORDER.filter((d) => d !== design);
+      const peekLeft = document.querySelector('.peek-strip.peek-left');
+      const peekRight = document.querySelector('.peek-strip.peek-right');
+      if (peekLeft && others[0]) {
+        peekLeft.dataset.heroPick = others[0];
+        peekLeft.setAttribute('aria-label', `Preview ${HERO_STRIP_TITLES[others[0]]} design`);
+        const s = peekLeft.querySelector('.strip');
+        if (s) {
+          s.classList.remove('misty', 'sky', 'cream');
+          s.classList.add(others[0]);
+        }
+      }
+      if (peekRight && others[1]) {
+        peekRight.dataset.heroPick = others[1];
+        peekRight.setAttribute('aria-label', `Preview ${HERO_STRIP_TITLES[others[1]]} design`);
+        const s = peekRight.querySelector('.strip');
+        if (s) {
+          s.classList.remove('misty', 'sky', 'cream');
+          s.classList.add(others[1]);
+        }
+      }
 
       if (heroCardEl && motionEnabled) {
         heroCardEl.classList.remove('is-swapping');
