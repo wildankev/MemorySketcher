@@ -6,6 +6,13 @@
   <meta name="theme-color" content="#E3D3A1">
   <title>Memory Sketcher — Your moments, in every stroke.</title>
   <meta name="description" content="Three photos, one story. Turn your favorite moments into a hand-sketched photo strip. Pick a frame, send your photos, and track your queue.">
+  <link rel="icon" type="image/png" sizes="any" href="./assets/images/mascot-logo.png">
+  <link rel="shortcut icon" type="image/png" href="./assets/images/mascot-logo.png">
+  <link rel="apple-touch-icon" href="./assets/images/mascot-logo.png">
+  <meta property="og:title" content="Memory Sketcher — Your moments, in every stroke.">
+  <meta property="og:description" content="Three photos, one story. Turn your favorite moments into a hand-sketched photo strip.">
+  <meta property="og:image" content="./assets/images/mascot-logo.png">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Homemade+Apple&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -62,6 +69,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     body {
@@ -71,8 +79,16 @@
       color: var(--ink);
       line-height: 1.65;
       transition: background-color 0.35s ease, color 0.35s ease;
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
       position: relative;
+    }
+
+    .hero > *,
+    .about > *,
+    .maker-grid > *,
+    .benefits > * {
+      min-width: 0;
     }
 
     h1, h2, h3, .serif {
@@ -972,6 +988,150 @@
       animation: spinSlow 6s linear infinite;
     }
 
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.22s var(--ease-spring);
+    }
+
+    .mobile-menu-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mobile-menu-btn .menu-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 15px;
+    }
+
+    .mobile-menu-btn .menu-bars i {
+      display: block;
+      height: 1.8px;
+      width: 100%;
+      border-radius: 999px;
+      background: currentColor;
+      transition: transform 0.26s var(--ease-out-expo), opacity 0.2s ease;
+    }
+
+    .header.menu-open .mobile-menu-btn {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .header.menu-open .mobile-menu-btn .menu-bars i:nth-child(1) {
+      transform: translateY(5.8px) rotate(45deg);
+    }
+
+    .header.menu-open .mobile-menu-btn .menu-bars i:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .header.menu-open .mobile-menu-btn .menu-bars i:nth-child(3) {
+      transform: translateY(-5.8px) rotate(-45deg);
+    }
+
+    @media (max-width: 860px) {
+      .header {
+        flex-wrap: nowrap;
+        padding: 0.52rem 0.9rem;
+        gap: 0.5rem;
+      }
+
+      .brand {
+        gap: 0.5rem;
+        font-size: 0.84rem;
+      }
+
+      .brand-logo-wrap,
+      .brand-logo {
+        width: 34px;
+        height: 34px;
+      }
+
+      .header-controls {
+        gap: 0.35rem;
+      }
+
+      .theme,
+      .motion-toggle {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        justify-content: center;
+        font-size: 0.92rem;
+      }
+
+      .theme .theme-label,
+      .motion-toggle .motion-label {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .header nav {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 0;
+        right: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+        padding: 0.8rem 0.95rem 0.95rem;
+        background: color-mix(in srgb, var(--surface) 96%, transparent);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.32);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 0.24s var(--ease-out-expo), transform 0.28s var(--ease-out-expo), visibility 0.24s ease;
+      }
+
+      .header.menu-open nav {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .header nav a {
+        text-align: center;
+        padding: 0.6rem 0.75rem;
+        border-radius: 0.85rem;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        font-size: 0.85rem;
+      }
+
+      .header nav a::after {
+        display: none;
+      }
+
+      .header nav #tab-seller-btn {
+        grid-column: 1 / -1;
+        justify-content: center;
+        padding: 0.62rem 0.9rem;
+        font-size: 0.82rem;
+      }
+    }
+
     /* =====================================================================
        HERO SECTION — LIVE SELF-DRAWING PHOTOBOOTH STAGE
     ===================================================================== */
@@ -1243,8 +1403,12 @@
     }
 
     @media (max-width: 500px) {
-      .peek-strip.peek-left { left: -8px; width: 120px; }
-      .peek-strip.peek-right { right: -8px; width: 120px; }
+      .peek-strip.peek-left { left: -4px; width: 112px; }
+      .peek-strip.peek-right { right: -4px; width: 112px; }
+      .product-photo { max-width: 248px; }
+      .hero-mascot-sticker { left: -12px; top: -16px; width: 58px; height: 58px; }
+      .seal { right: -12px; bottom: 58px; width: 68px; height: 68px; font-size: 0.82rem; }
+      .hero-strip-switcher { flex-wrap: wrap; justify-content: center; }
     }
 
     .product-photo {
@@ -2912,7 +3076,7 @@
       <span>memory<br><b>sketcher.</b></span>
     </a>
 
-    <nav aria-label="Primary navigation">
+    <nav id="primary-nav" aria-label="Primary navigation">
       <a href="#about" data-nav="customer">Our story</a>
       <a href="#how-it-works" data-nav="customer">How it works</a>
       <a href="#order" data-nav="customer">Create a memory</a>
@@ -2931,6 +3095,9 @@
       <button id="theme" class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
         <span aria-hidden="true">☾</span>
         <span class="theme-label">Dark</span>
+      </button>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
     </div>
   </header>
@@ -4832,12 +4999,48 @@
       }
     }
 
-    tabSellerBtn?.addEventListener('click', openSellerTab);
+    // Compact Mobile Navigation Drawer Toggle
+    const mobileMenuBtn = $('#mobile-menu-btn');
+    function setMobileMenuOpen(open) {
+      if (!siteHeader || !mobileMenuBtn) return;
+      siteHeader.classList.toggle('menu-open', open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      mobileMenuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    }
+
+    mobileMenuBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMobileMenuOpen(!siteHeader.classList.contains('menu-open'));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (siteHeader?.classList.contains('menu-open') && !siteHeader.contains(e.target)) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && siteHeader?.classList.contains('menu-open')) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 860 && siteHeader?.classList.contains('menu-open')) {
+        setMobileMenuOpen(false);
+      }
+    }, { passive: true });
+
+    tabSellerBtn?.addEventListener('click', () => {
+      setMobileMenuOpen(false);
+      openSellerTab();
+    });
     footerSellerLink?.addEventListener('click', openSellerTab);
     backToCustomerBtn?.addEventListener('click', () => openCustomerTab('#top'));
 
     document.querySelectorAll('nav a[data-nav="customer"]').forEach((link) => {
       link.addEventListener('click', (e) => {
+        setMobileMenuOpen(false);
         if (!mainEl.hidden) return;
         e.preventDefault();
         openCustomerTab(link.getAttribute('href'));
