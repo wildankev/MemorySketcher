@@ -5,6 +5,9 @@ desktop.ini
 .vscode/
 .idea/
 
+# Netlify local state
+.netlify/
+
 # Local reference notes & temporary files
 docs/*.docx
 *.tmp
