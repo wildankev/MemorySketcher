@@ -381,8 +381,8 @@
     }
 
     @keyframes svgStrokeDraw {
-      0% { stroke-dashoffset: 102; opacity: 0; }
-      4% { opacity: 1; }
+      0%, 4% { stroke-dashoffset: 102; opacity: 0; }
+      12% { opacity: 1; }
       100% { stroke-dashoffset: 0; opacity: 1; }
     }
 
@@ -453,10 +453,10 @@
     }
 
     @keyframes pencilWiggle {
-      0%, 100% { transform: translate(0, 0) rotate(8deg); }
-      25% { transform: translate(5px, -4px) rotate(15deg); }
-      50% { transform: translate(-4px, 3px) rotate(2deg); }
-      75% { transform: translate(4px, 4px) rotate(12deg); }
+      0%, 100% { transform: translate(0, 0) rotate(4deg); }
+      25% { transform: translate(4px, -3px) rotate(11deg); }
+      50% { transform: translate(-3px, 2px) rotate(-2deg); }
+      75% { transform: translate(3px, 3px) rotate(9deg); }
     }
 
     @keyframes activeQueuePulse {
@@ -978,10 +978,10 @@
     .hero {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 2.25rem;
+      gap: 2.5rem;
       align-items: center;
-      padding-top: clamp(1.25rem, 3.2vw, 2.4rem);
-      padding-bottom: clamp(2rem, 4.5vw, 3.25rem);
+      padding-top: clamp(2rem, 5.5vw, 4rem);
+      padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
     }
 
     @media (min-width: 880px) {
@@ -1177,10 +1177,10 @@
     }
 
     .hand-note {
-      font-size: 0.94rem;
+      font-size: 0.98rem;
       color: var(--muted);
       transform: rotate(-3.5deg);
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.65rem;
       text-align: center;
     }
 
@@ -1203,7 +1203,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transform-style: preserve-3d;
+      isolation: isolate;
     }
 
     /* Peeking companion photo strips behind the active card */
@@ -1233,12 +1233,12 @@
     }
 
     .peek-strip.peek-left:hover {
-      transform: rotate(-14deg) translate(-10px, 2px) scale(0.91);
+      transform: rotate(-14deg) translate(-12px, 2px) scale(0.91);
       opacity: 1;
     }
 
     .peek-strip.peek-right:hover {
-      transform: rotate(14deg) translate(10px, 8px) scale(0.91);
+      transform: rotate(14deg) translate(12px, 8px) scale(0.91);
       opacity: 1;
     }
 
@@ -1249,22 +1249,37 @@
 
     .product-photo {
       position: relative;
-      z-index: 3;
+      z-index: 5;
       margin: 0;
       background: var(--surface);
-      padding: 0.78rem 0.78rem 0.85rem;
-      border-radius: 1.3rem;
+      padding: 0.9rem 0.9rem 1rem;
+      border-radius: 1.35rem;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-lift);
-      max-width: 248px;
+      max-width: 274px;
       width: 100%;
-      transform-style: preserve-3d;
+      isolation: isolate;
       animation: floatStrip 5.6s ease-in-out infinite;
-      transition: box-shadow 0.3s ease;
+      transition: transform 0.32s var(--ease-out-expo), box-shadow 0.3s ease;
+    }
+
+    @media (max-height: 820px) and (min-width: 880px) {
+      .hero {
+        padding-top: 1.5rem;
+        padding-bottom: 2.25rem;
+      }
+      .product-photo {
+        max-width: 244px;
+        padding: 0.75rem 0.75rem 0.85rem;
+      }
+      .hand-note {
+        margin-bottom: 1.55rem;
+      }
     }
 
     .product-photo.is-tilting {
       animation: none;
+      transition: transform 0.08s linear, box-shadow 0.3s ease;
     }
 
     .product-photo.is-swapping {
@@ -1348,12 +1363,12 @@
     }
 
     .hero-pencil .pencil-body {
-      transform-origin: 6px 52px;
-      transform: rotate(8deg);
+      transform-origin: 10px 56px;
+      transform: rotate(6deg);
     }
 
     .hero-pencil.is-drawing .pencil-body {
-      animation: pencilWiggle 0.36s ease-in-out infinite;
+      animation: pencilWiggle 0.4s ease-in-out infinite;
     }
 
     /* Individual hero frame flash + self-drawing stroke animations */
@@ -1382,16 +1397,10 @@
       stroke-width: 1.5;
       stroke-dasharray: 3 3;
       stroke-linecap: round;
-      transition: opacity 0.3s ease;
-    }
-
-    .hero-sketch-slot.is-drawn .sketch-guide {
-      opacity: 0;
-      transition: opacity 0.45s ease 0.55s;
     }
 
     .sketch-path {
-      stroke-dasharray: 102;
+      stroke-dasharray: 100 106;
       stroke-dashoffset: 102;
       opacity: 0;
     }
@@ -1401,7 +1410,8 @@
       transform-box: fill-box;
       transform-origin: center;
       transform: scale(0.6);
-      transition: opacity 0.14s ease 0s, transform 0.14s ease 0s;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition-delay: 0s;
     }
 
     .hero-sketch-slot.is-drawn .sketch-path {
@@ -1411,7 +1421,8 @@
     .hero-sketch-slot.is-drawn .sketch-fill {
       opacity: 1;
       transform: scale(1);
-      transition: opacity 0.42s ease 0.62s, transform 0.42s var(--ease-spring) 0.62s;
+      transition: opacity 0.42s ease, transform 0.42s var(--ease-spring);
+      transition-delay: var(--fd, 0.6s);
     }
 
     .hero-sketch-slot.is-resetting .sketch-path {
@@ -1423,7 +1434,8 @@
     .hero-sketch-slot.is-resetting .sketch-fill {
       opacity: 0;
       transform: scale(0.6);
-      transition: opacity 0.12s ease 0s, transform 0.12s ease 0s;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      transition-delay: 0s;
     }
 
     .product-photo figcaption {
@@ -1475,7 +1487,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      margin-top: 1rem;
+      margin-top: 1.45rem;
       padding: 0.35rem 0.5rem;
       border-radius: 999px;
       background: var(--surface);
@@ -2161,7 +2173,12 @@
       padding: 16px 14px 18px;
       gap: 11px;
       border-radius: 10px;
-      transform-style: preserve-3d;
+      isolation: isolate;
+      transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+    }
+
+    .live-strip.is-tilting {
+      transition: transform 0.08s linear, box-shadow 0.3s ease;
     }
 
     .live-strip.is-swapping {
@@ -2958,12 +2975,12 @@
         <div class="orbit" aria-hidden="true"></div>
 
         <div class="hero-deck-stage" id="hero-deck-stage">
-          <!-- Peeking Strip Left (Sky Pinstripe) -->
-          <button type="button" class="peek-strip peek-left" data-hero-pick="sky" aria-label="Preview Sky Pinstripe design">
+          <!-- Peeking Strip Left (Dynamic companion design) -->
+          <button type="button" id="peek-left" class="peek-strip peek-left" data-hero-pick="sky" aria-label="Preview Sky Pinstripe design">
             <span class="strip sky w-full px-2 py-2.5 gap-1.5 rounded-md">
               <span class="strip-header text-[10px]">Memory<br>Sketcher</span>
               <span class="strip-slot-frame border-[2px] rounded-md">
-                <svg viewBox="0 0 100 72" class="w-full h-full"><circle cx="50" cy="30" r="13" fill="none" stroke="#1C1917" stroke-width="2.5"/><path d="M43 32c3 4 11 4 14 0" fill="none" stroke="#C81D25" stroke-width="2.4" stroke-linecap="round"/><path d="M26 64c4-14 14-21 24-21s20 7 24 21" fill="none" stroke="#1C1917" stroke-width="2.5"/></svg>
+                <svg viewBox="0 0 100 72" class="w-full h-full"><circle cx="50" cy="30" r="13" fill="none" stroke="#1C1917" stroke-width="2.5"/><path class="peek-smile" d="M43 32c3 4 11 4 14 0" fill="none" stroke="#C81D25" stroke-width="2.4" stroke-linecap="round"/><path d="M26 64c4-14 14-21 24-21s20 7 24 21" fill="none" stroke="#1C1917" stroke-width="2.5"/></svg>
               </span>
               <span class="strip-slot-frame border-[2px] rounded-md">
                 <svg viewBox="0 0 100 72" class="w-full h-full"><circle cx="50" cy="30" r="13" fill="none" stroke="#1C1917" stroke-width="2.5"/><path d="M26 64c4-14 14-21 24-21s20 7 24 21" fill="none" stroke="#1C1917" stroke-width="2.5"/></svg>
@@ -2974,12 +2991,12 @@
             </span>
           </button>
 
-          <!-- Peeking Strip Right (Cream Star) -->
-          <button type="button" class="peek-strip peek-right" data-hero-pick="cream" aria-label="Preview Cream Star design">
+          <!-- Peeking Strip Right (Dynamic companion design) -->
+          <button type="button" id="peek-right" class="peek-strip peek-right" data-hero-pick="cream" aria-label="Preview Cream Star design">
             <span class="strip cream w-full px-2 py-2.5 gap-1.5 rounded-md">
               <span class="strip-header text-[10px]">Memory<br>Sketcher</span>
               <span class="strip-slot-frame border-[2px] rounded-md">
-                <svg viewBox="0 0 100 72" class="w-full h-full"><circle cx="50" cy="30" r="13" fill="none" stroke="#1C1917" stroke-width="2.5"/><path d="M43 32c3 4 11 4 14 0" fill="none" stroke="#8FA07D" stroke-width="2.4" stroke-linecap="round"/><path d="M26 64c4-14 14-21 24-21s20 7 24 21" fill="none" stroke="#1C1917" stroke-width="2.5"/></svg>
+                <svg viewBox="0 0 100 72" class="w-full h-full"><circle cx="50" cy="30" r="13" fill="none" stroke="#1C1917" stroke-width="2.5"/><path class="peek-smile" d="M43 32c3 4 11 4 14 0" fill="none" stroke="#8FA07D" stroke-width="2.4" stroke-linecap="round"/><path d="M26 64c4-14 14-21 24-21s20 7 24 21" fill="none" stroke="#1C1917" stroke-width="2.5"/></svg>
               </span>
               <span class="strip-slot-frame border-[2px] rounded-md">
                 <svg viewBox="0 0 100 72" class="w-full h-full"><circle cx="50" cy="30" r="13" fill="none" stroke="#1C1917" stroke-width="2.5"/><path d="M26 64c4-14 14-21 24-21s20 7 24 21" fill="none" stroke="#1C1917" stroke-width="2.5"/></svg>
@@ -3007,8 +3024,8 @@
 
             <!-- Live Animated Blue Sketching Pencil -->
             <div class="hero-pencil" id="hero-pencil" aria-hidden="true">
-              <svg class="pencil-body" viewBox="0 0 64 64" width="58" height="58" fill="none">
-                <!-- Pencil wood & crimson graphite tip -->
+              <svg class="pencil-body" viewBox="-4 -8 72 72" width="58" height="58" fill="none" style="overflow:visible">
+                <!-- Pencil wood & graphite tip -->
                 <path d="M6 52l7-17 11 11-18 6z" fill="#F3D8A8" stroke="#1C1917" stroke-width="2" stroke-linejoin="round"/>
                 <path d="M6 52l4.8-1.6-3.2-3.2L6 52z" fill="#1C1917"/>
                 <!-- Signature mascot dark-blue pencil barrel -->
@@ -3016,7 +3033,7 @@
                 <path d="M18 39L46 11" stroke="#80E1FF" stroke-width="2" stroke-opacity="0.55"/>
                 <!-- Ferrule & eraser -->
                 <path d="M41 7l5-5 11 11-5 5-11-11z" fill="#E3D3A1" stroke="#1C1917" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M46 2l3-2 11 11-2 3-12-12z" fill="#FF8C49" stroke="#1C1917" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M46 2l3.5-3.5 11 11-3.5 3.5-11-11z" fill="#FF8C49" stroke="#1C1917" stroke-width="2" stroke-linejoin="round"/>
               </svg>
             </div>
 
@@ -3033,8 +3050,8 @@
                   <path class="sketch-path" pathLength="100" style="--sd:0.05s" d="M74 63 C74 44, 126 44, 126 63 C126 84, 114 92, 100 92 C86 92, 74 84, 74 63 Z" fill="none" stroke="#1C1917" stroke-width="2.4" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.25s" d="M72 62 C68 38, 86 24, 102 26 C118 27, 132 41, 129 63 C124 48, 114 42, 100 42 C87 42, 78 49, 72 62 Z" fill="none" stroke="#1C1917" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.46s" d="M88 62 c1.5 -3 5 -3 6.5 0 M106 62 c1.5 -3 5 -3 6.5 0" fill="none" stroke="#1C1917" stroke-width="2.3" stroke-linecap="round"/>
-                  <ellipse class="sketch-fill" cx="84" cy="70" rx="6" ry="3.5" fill="#FF89B0" fill-opacity="0.5"/>
-                  <ellipse class="sketch-fill" cx="116" cy="70" rx="6" ry="3.5" fill="#FF89B0" fill-opacity="0.5"/>
+                  <ellipse class="sketch-fill" style="--fd:0.65s" cx="84" cy="70" rx="6" ry="3.5" fill="#FF89B0" fill-opacity="0.5"/>
+                  <ellipse class="sketch-fill" style="--fd:0.68s" cx="116" cy="70" rx="6" ry="3.5" fill="#FF89B0" fill-opacity="0.5"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.6s" d="M91 74 c4 6 14 6 18 0" fill="none" stroke="#C90049" stroke-width="2.4" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.76s" d="M62 132 C68 110, 82 100, 100 100 C118 100, 132 110, 138 132" fill="none" stroke="#1C1917" stroke-width="2.4" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.92s" d="M144 36 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z" fill="none" stroke="#FF8C49" stroke-width="1.8" stroke-linejoin="round"/>
@@ -3049,8 +3066,8 @@
                   <path class="sketch-path" pathLength="100" style="--sd:0.05s" d="M74 65 C74 46, 126 46, 126 65 C126 84, 114 93, 100 93 C86 93, 74 84, 74 65 Z" fill="none" stroke="#1C1917" stroke-width="2.4" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.25s" d="M71 63 C69 38, 86 24, 101 26 C118 27, 133 42, 128 64" fill="none" stroke="#1C1917" stroke-width="2.3" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.46s" d="M85 61 l8 2.5 -8 2.5 M115 61 l-8 2.5 8 2.5" fill="none" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <ellipse class="sketch-fill" cx="83" cy="71" rx="6.5" ry="3.5" fill="#FF89B0" fill-opacity="0.55"/>
-                  <ellipse class="sketch-fill" cx="117" cy="71" rx="6.5" ry="3.5" fill="#FF89B0" fill-opacity="0.55"/>
+                  <ellipse class="sketch-fill" style="--fd:0.65s" cx="83" cy="71" rx="6.5" ry="3.5" fill="#FF89B0" fill-opacity="0.55"/>
+                  <ellipse class="sketch-fill" style="--fd:0.68s" cx="117" cy="71" rx="6.5" ry="3.5" fill="#FF89B0" fill-opacity="0.55"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.6s" d="M93 74 C93 83, 107 83, 107 74 Z" fill="none" stroke="#C90049" stroke-width="2.3" stroke-linejoin="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.76s" d="M62 132 C68 111, 82 101, 100 101 C118 101, 132 111, 138 132" fill="none" stroke="#1C1917" stroke-width="2.4" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.92s" d="M150 42 c-2-5-8-5-9 0 c-1 5 9 11 9 11 s10-6 9-11 c-1-5-7-5-9 0z" fill="none" stroke="#C90049" stroke-width="1.9" stroke-linejoin="round"/>
@@ -3066,8 +3083,8 @@
                   <path class="sketch-path" pathLength="100" style="--sd:0.05s" d="M58 68 C58 51, 96 51, 96 68 C96 84, 86 91, 77 91 C68 91, 58 84, 58 68 Z" fill="none" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.22s" d="M104 66 C104 49, 142 49, 142 66 C142 82, 132 90, 123 90 C114 90, 104 82, 104 66 Z" fill="none" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.42s" d="M68 67 c2-3 5-3 7 0 M81 67 c2-3 5-3 7 0 M114 65 c2-3 5-3 7 0 M127 65 c2-3 5-3 7 0" fill="none" stroke="#1C1917" stroke-width="2" stroke-linecap="round"/>
-                  <ellipse class="sketch-fill" cx="66" cy="74" rx="4.5" ry="2.6" fill="#FF89B0" fill-opacity="0.5"/>
-                  <ellipse class="sketch-fill" cx="134" cy="72" rx="4.5" ry="2.6" fill="#FF89B0" fill-opacity="0.5"/>
+                  <ellipse class="sketch-fill" style="--fd:0.6s" cx="66" cy="74" rx="4.5" ry="2.6" fill="#FF89B0" fill-opacity="0.5"/>
+                  <ellipse class="sketch-fill" style="--fd:0.62s" cx="134" cy="72" rx="4.5" ry="2.6" fill="#FF89B0" fill-opacity="0.5"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.58s" d="M71 76 c3 4 9 4 12 0 M117 74 c3 4 9 4 12 0" fill="none" stroke="#C90049" stroke-width="2.1" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.74s" d="M46 132 C51 112, 63 102, 77 102 C88 102, 96 108, 100 116 C104 108, 112 102, 123 102 C137 102, 149 112, 154 132" fill="none" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round"/>
                   <path class="sketch-path" pathLength="100" style="--sd:0.92s" d="M100 32 c-2-5-8-5-9 0 c-1 5 9 11 9 11 s10-6 9-11 c-1-5-7-5-9 0z" fill="none" stroke="#C90049" stroke-width="2" stroke-linejoin="round"/>
@@ -4277,8 +4294,10 @@
     ];
 
     let heroCycleTimers = [];
+    let heroCycleGen = 0;
 
     function clearHeroTimers() {
+      heroCycleGen++;
       heroCycleTimers.forEach((id) => clearTimeout(id));
       heroCycleTimers = [];
     }
@@ -4288,8 +4307,8 @@
       if (restMode) {
         heroPencil.classList.remove('is-drawing');
         heroPencil.style.opacity = '0.92';
-        const rx = Math.max(160, heroCardEl.offsetWidth - 46);
-        heroPencil.style.transform = `translate(${rx}px, -4px)`;
+        const restX = Math.max(168, heroCardEl.offsetWidth - 62);
+        heroPencil.style.transform = `translate(${restX}px, 16px)`;
         return;
       }
       const slot = heroSlots[slotIndex];
@@ -4302,9 +4321,8 @@
         oy += node.offsetTop || 0;
         node = node.offsetParent;
       }
-      // Align the pencil graphite tip (6, 52 in the 64x64 SVG) onto the portrait center
-      const x = ox + slot.offsetWidth * 0.55 - 6;
-      const y = oy + slot.offsetHeight * 0.56 - 50;
+      const x = ox + slot.offsetWidth * 0.56;
+      const y = oy + slot.offsetHeight * 0.24;
       heroPencil.style.opacity = '1';
       heroPencil.style.transform = `translate(${x.toFixed(0)}px, ${y.toFixed(0)}px)`;
       heroPencil.classList.add('is-drawing');
@@ -4312,6 +4330,7 @@
 
     function runHeroSketchCycle() {
       clearHeroTimers();
+      const myGen = heroCycleGen;
       if (!motionEnabled || heroSlots.length === 0) {
         heroSlots.forEach((s) => {
           s.classList.remove('is-resetting', 'is-flashing');
@@ -4321,6 +4340,13 @@
         return;
       }
 
+      const schedule = (fn, delay) => {
+        const id = setTimeout(() => {
+          if (myGen === heroCycleGen) fn();
+        }, delay);
+        heroCycleTimers.push(id);
+      };
+
       // Reset all 3 slots cleanly
       heroSlots.forEach((s) => {
         s.classList.remove('is-drawn', 'is-flashing');
@@ -4328,34 +4354,34 @@
       });
 
       // Slot 1: flash + draw
-      heroCycleTimers.push(setTimeout(() => {
+      schedule(() => {
         heroSlots.forEach((s) => s.classList.remove('is-resetting'));
         if (heroCaption) heroCaption.textContent = HERO_CAPTIONS[0];
         heroSlots[0]?.classList.add('is-flashing');
         positionPencilOnSlot(0);
-        setTimeout(() => heroSlots[0]?.classList.add('is-drawn'), 140);
-      }, 180));
+        schedule(() => heroSlots[0]?.classList.add('is-drawn'), 140);
+      }, 220);
 
       // Slot 2: flash + draw
-      heroCycleTimers.push(setTimeout(() => {
+      schedule(() => {
         heroSlots[0]?.classList.remove('is-flashing');
         if (heroCaption) heroCaption.textContent = HERO_CAPTIONS[1];
         heroSlots[1]?.classList.add('is-flashing');
         positionPencilOnSlot(1);
-        setTimeout(() => heroSlots[1]?.classList.add('is-drawn'), 140);
-      }, 1950));
+        schedule(() => heroSlots[1]?.classList.add('is-drawn'), 140);
+      }, 2000);
 
       // Slot 3: flash + draw
-      heroCycleTimers.push(setTimeout(() => {
+      schedule(() => {
         heroSlots[1]?.classList.remove('is-flashing');
         if (heroCaption) heroCaption.textContent = HERO_CAPTIONS[2];
         heroSlots[2]?.classList.add('is-flashing');
         positionPencilOnSlot(2);
-        setTimeout(() => heroSlots[2]?.classList.add('is-drawn'), 140);
-      }, 3750));
+        schedule(() => heroSlots[2]?.classList.add('is-drawn'), 140);
+      }, 3800);
 
       // Complete + Seal Stamp Slam
-      heroCycleTimers.push(setTimeout(() => {
+      schedule(() => {
         heroSlots[2]?.classList.remove('is-flashing');
         positionPencilOnSlot(0, true);
         if (heroCaption) heroCaption.textContent = HERO_CAPTIONS[3];
@@ -4364,15 +4390,15 @@
           void heroSeal.offsetWidth;
           heroSeal.classList.add('is-stamping');
         }
-      }, 5550));
+      }, 5600);
 
       // Loop gracefully after admiring the completed strip
-      heroCycleTimers.push(setTimeout(() => {
+      schedule(() => {
         runHeroSketchCycle();
-      }, 9800));
+      }, 9900);
     }
 
-    setTimeout(runHeroSketchCycle, isQueueDeepLink ? 250 : 1050);
+    heroCycleTimers.push(setTimeout(runHeroSketchCycle, isQueueDeepLink ? 250 : 1050));
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
@@ -4382,47 +4408,46 @@
       }
     });
 
-    // Interactive Hero Strip Design Switcher (Misty / Sky / Cream)
-    const heroThemeBtns = document.querySelectorAll('[data-hero-pick]');
-    const HERO_STRIP_ORDER = ['misty', 'sky', 'cream'];
-    const HERO_STRIP_TITLES = {
-      misty: 'Misty Star',
-      sky: 'Sky Pinstripe',
-      cream: 'Cream Star'
+    // Interactive Hero Strip Design Switcher (Misty / Sky / Cream + dynamic companion peeks)
+    const heroDesignMeta = {
+      misty: { label: 'Misty Star', smile: '#8E7F89', companions: ['sky', 'cream'] },
+      sky: { label: 'Sky Pinstripe', smile: '#C81D25', companions: ['cream', 'misty'] },
+      cream: { label: 'Cream Star', smile: '#8FA07D', companions: ['misty', 'sky'] }
     };
+    const heroThemeBtns = document.querySelectorAll('[data-hero-pick]');
+    let heroSwapTimer = null;
+
+    function updatePeekStrip(btnEl, design) {
+      if (!btnEl || !heroDesignMeta[design]) return;
+      btnEl.dataset.heroPick = design;
+      btnEl.setAttribute('aria-label', `Preview ${heroDesignMeta[design].label} design`);
+      const strip = btnEl.querySelector('.strip');
+      if (strip) {
+        strip.classList.remove('misty', 'sky', 'cream');
+        strip.classList.add(design);
+      }
+      const smile = btnEl.querySelector('.peek-smile');
+      if (smile) smile.setAttribute('stroke', heroDesignMeta[design].smile);
+    }
 
     function setHeroStripDesign(design) {
-      if (!heroStripEl) return;
+      if (!heroStripEl || !heroDesignMeta[design]) return;
       heroStripEl.classList.remove('misty', 'sky', 'cream');
       heroStripEl.classList.add(design);
 
-      // Update the two peeking strips so they always show the other two designs
-      const others = HERO_STRIP_ORDER.filter((d) => d !== design);
-      const peekLeft = document.querySelector('.peek-strip.peek-left');
-      const peekRight = document.querySelector('.peek-strip.peek-right');
-      if (peekLeft && others[0]) {
-        peekLeft.dataset.heroPick = others[0];
-        peekLeft.setAttribute('aria-label', `Preview ${HERO_STRIP_TITLES[others[0]]} design`);
-        const s = peekLeft.querySelector('.strip');
-        if (s) {
-          s.classList.remove('misty', 'sky', 'cream');
-          s.classList.add(others[0]);
-        }
-      }
-      if (peekRight && others[1]) {
-        peekRight.dataset.heroPick = others[1];
-        peekRight.setAttribute('aria-label', `Preview ${HERO_STRIP_TITLES[others[1]]} design`);
-        const s = peekRight.querySelector('.strip');
-        if (s) {
-          s.classList.remove('misty', 'sky', 'cream');
-          s.classList.add(others[1]);
-        }
-      }
+      const [leftDesign, rightDesign] = heroDesignMeta[design].companions;
+      updatePeekStrip($('#peek-left'), leftDesign);
+      updatePeekStrip($('#peek-right'), rightDesign);
 
       if (heroCardEl && motionEnabled) {
-        heroCardEl.classList.remove('is-swapping');
+        clearTimeout(heroSwapTimer);
+        heroCardEl.classList.remove('is-swapping', 'is-tilting');
+        heroCardEl.style.transform = '';
         void heroCardEl.offsetWidth;
         heroCardEl.classList.add('is-swapping');
+        heroSwapTimer = setTimeout(() => {
+          heroCardEl.classList.remove('is-swapping');
+        }, 540);
       }
 
       document.querySelectorAll('.hero-theme-btn').forEach((btn) => {
